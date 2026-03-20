@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grow Together</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+      function App() {
+        const [bed, setBed] = React.useState("Bed 1");
+
+        const beds = {
+          "Bed 1": "Potatoes + Marigolds",
+          "Bed 2": "Carrots + Nasturtiums",
+          "Bed 3": "Onions + Sweet Peas",
+          "Bed 4": "Greens + Flowers",
+          "Greenhouse": "Tomatoes + Basil",
+          "Asparagus": "Permanent crop 🌱"
+        };
+
+        const getSuggestion = (bedName) => {
+          const month = new Date().getMonth() + 1;
+
+          if (bedName === "Asparagus") {
+            return "Let ferns grow after harvest, mulch and feed";
+          }
+
+          if (month >= 3 && month <= 4) return "Sow carrots, beetroot, salads";
+          if (month >= 5 && month <= 6) return "Add catch crops like radish";
+          if (month >= 7 && month <= 8) return "Plant spinach or late crops";
+          if (month >= 9 && month <= 11) return "Plant garlic or onions";
+
+          return "Plan rotation and prep beds";
+        };
+
+        return (
+          <div className="p-6 bg-green-50 min-h-screen">
+            <h1 className="text-3xl font-bold mb-6">🌱 Grow Together</h1>
+
+            <div className="grid grid-cols-3 gap-4 mb-6">
+              {Object.keys(beds).map((b) => (
+                <button
+                  key={b}
+                  onClick={() => setBed(b)}
+                  className="p-4 bg-white rounded-xl shadow"
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
+
+            <div className="bg-white p-6 rounded-xl shadow">
+              <h2 className="text-xl font-bold">{bed}</h2>
+              <p className="mt-2">Current: {beds[bed]}</p>
+
+              <div className="mt-4 p-3 bg-blue-50 rounded">
+                🌱 Next: {getSuggestion(bed)}
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+    </script>
+  </body>
+</html>
